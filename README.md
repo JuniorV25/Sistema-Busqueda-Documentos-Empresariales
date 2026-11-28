@@ -288,7 +288,7 @@ Desarrollar una aplicación web funcional que demuestre el uso de Elasticsearch 
 
 ## 13. Instalación y ejecución del frontend
 
-**Responsable:** Junior Manuel Vergara Lopez.
+**Responsable:** Junior 
 
 La interfaz React con Vite permite registrar documentos, buscar por texto, combinar filtros por fecha, categoría y responsable, y abrir el detalle de cada resultado. La vista de Estadísticas queda pendiente del endpoint de la API.
 
