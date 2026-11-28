@@ -1,9 +1,10 @@
-from app.config.settings import settings
-from app.routes import documentos, health
 from elastic_transport import ConnectionError as ESConnectionError
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+
+from app.config.settings import settings
+from app.routes import documentos, estadisticas, health
 
 app = FastAPI(title="Sistema de Búsqueda de Documentos Empresariales")
 
@@ -25,3 +26,4 @@ async def elasticsearch_caido(request: Request, exc: ESConnectionError):
 
 app.include_router(health.router)
 app.include_router(documentos.router)
+app.include_router(estadisticas.router)

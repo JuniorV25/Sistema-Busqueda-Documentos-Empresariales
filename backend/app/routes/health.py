@@ -1,5 +1,6 @@
-from app.config.elasticsearch import es_client
 from fastapi import APIRouter, HTTPException
+
+from app.config.elasticsearch import es_client
 
 router = APIRouter(tags=["Salud"])
 

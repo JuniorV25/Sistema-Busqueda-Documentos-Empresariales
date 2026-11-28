@@ -42,3 +42,18 @@ class BusquedaOut(BaseModel):
     pagina: int
     tamano: int
     resultados: list[DocumentoOut]
+
+class ItemEstadistica(BaseModel):
+    clave: str
+    total: int
+
+
+class EstadisticasOut(BaseModel):
+    total_documentos: int
+    version_promedio: float | None = None
+    por_categoria: list[ItemEstadistica]
+    por_departamento: list[ItemEstadistica]
+    por_tipo_documento: list[ItemEstadistica]
+    por_responsable: list[ItemEstadistica]
+    por_etiqueta: list[ItemEstadistica]
+    por_mes: list[ItemEstadistica]
