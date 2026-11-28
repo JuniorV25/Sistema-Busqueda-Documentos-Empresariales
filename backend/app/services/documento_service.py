@@ -88,3 +88,49 @@ def buscar(
         "tamano": tamano,
         "resultados": [_a_salida(h) for h in resp["hits"]["hits"]],
     }
+
+def _buckets(aggs: dict, nombre: str, usar_texto: bool = False) -> list[dict]:
+    campo = "key_as_string" if usar_texto else "key"
+    return [
+        {"clave": str(b[campo]), "total": b["doc_count"]}
+        for b in aggs[nombre]["buckets"]
+    ]
+
+
+def estadisticas() -> dict:
+    resp = es_client.search(
+        index=INDEX,
+        size=0,
+        track_total_hits=True,
+        aggs={
+            "por_categoria": {"terms": {"field": "categoria", "size": 10}},
+            "por_departamento": {"terms": {"field": "departamento", "size": 10}},
+            "por_tipo_documento": {
+                "terms": {"field": "tipo_documento", "size": 10}
+            },
+            "por_responsable": {
+                "terms": {"field": "responsable.keyword", "size": 10}
+            },
+            "por_etiqueta": {"terms": {"field": "etiquetas", "size": 10}},
+            "documentos_por_mes": {
+                "date_histogram": {
+                    "field": "fecha_creacion",
+                    "calendar_interval": "month",
+                    "format": "yyyy-MM",
+                }
+            },
+            "version_promedio": {"avg": {"field": "version"}},
+        },
+    )
+    aggs = resp["aggregations"]
+    promedio = aggs["version_promedio"]["value"]
+    return {
+        "total_documentos": resp["hits"]["total"]["value"],
+        "version_promedio": round(promedio, 2) if promedio is not None else None,
+        "por_categoria": _buckets(aggs, "por_categoria"),
+        "por_departamento": _buckets(aggs, "por_departamento"),
+        "por_tipo_documento": _buckets(aggs, "por_tipo_documento"),
+        "por_responsable": _buckets(aggs, "por_responsable"),
+        "por_etiqueta": _buckets(aggs, "por_etiqueta"),
+        "por_mes": _buckets(aggs, "documentos_por_mes", usar_texto=True),
+    }
