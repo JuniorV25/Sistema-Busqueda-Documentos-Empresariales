@@ -290,7 +290,7 @@ Desarrollar una aplicación web funcional que demuestre el uso de Elasticsearch 
 
 **Responsable:** Junior
 
-La interfaz React con Vite permite registrar documentos, buscar por texto, combinar filtros por fecha, categoría y responsable, y abrir el detalle de cada resultado. La vista de Estadísticas queda pendiente del endpoint de la API.
+La interfaz React con Vite permite registrar documentos, buscar por texto, combinar filtros por fecha, categoría y responsable, y abrir el detalle de cada resultado. La vista de Estadísticas muestra los totales y las distribuciones que entrega FastAPI.
 
 1. Instala Node.js LTS con npm. Usa Node.js 22.13 o posterior de la serie 22, o Node.js 24 LTS.
 2. Abre la raíz del repositorio en VS Code y ejecuta estos comandos en una terminal PowerShell.
@@ -304,8 +304,8 @@ La interfaz React con Vite permite registrar documentos, buscar por texto, combi
 
 3. Abre [http://localhost:5173](http://localhost:5173) y deja la terminal abierta. El frontend usa FastAPI en `http://127.0.0.1:8000` por defecto. Si la API usa otra dirección, ajusta `VITE_API_URL` en `frontend/.env` y reinicia Vite.
 4. Para probar la búsqueda y el registro, inicia FastAPI y Elasticsearch, y comprueba la conexión en [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health). Los pasos para arrancar los servicios y crear el índice están en la [guía del frontend](frontend/README.md#arranque-de-la-api-y-el-índice).
-5. Registra un documento ficticio desde **Nuevo documento**. Luego búscalo por una palabra de su título y abre el resultado para comprobar su contenido.
+5. Registra un documento ficticio desde **Nuevo documento**. Luego búscalo por una palabra de su título y abre el resultado para comprobar su contenido. Abre **Estadísticas** para comprobar que el documento se incluye en el total y en las distribuciones correspondientes.
 
 Para compilar el frontend, ejecuta `npm run build` desde `frontend/`.
 
-[Evidencia de búsqueda](docs/evidencias/23_evidencia-busqueda.png) · [Evidencia móvil](docs/evidencias/24_evidencia-movil.png) · [Evidencia de registro](docs/evidencias/25_evidencia-registro.png)
+[Evidencia de búsqueda](docs/evidencias/23_evidencia-busqueda.png) · [Evidencia móvil](docs/evidencias/24_evidencia-movil.png) · [Evidencia de registro](docs/evidencias/25_evidencia-registro.png) · [Evidencia de estadísticas](frontend/evidencia-estadisticas.png)

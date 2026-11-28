@@ -1,30 +1,14 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BarChart3 } from 'lucide-react'
 import Busqueda from './Busqueda.jsx'
 import Registro from './Registro.jsx'
-import { DetalleDocumento, Estado, Layout } from './components.jsx'
+import Estadisticas from './Estadisticas.jsx'
+import { DetalleDocumento, Layout } from './components.jsx'
 import './styles.css'
 
 function currentPage() {
   const hash = window.location.hash.slice(1)
   return hash === 'registrar' || hash === 'estadisticas' ? hash : 'buscar'
-}
-
-function Estadisticas() {
-  return (
-    <div className="secondary-page">
-      <div className="page-heading">
-        <span className="heading-icon"><BarChart3 size={24} aria-hidden="true" /></span>
-        <div><h1>Estadísticas</h1><p>Distribución de documentos en el repositorio.</p></div>
-      </div>
-      <div className="panel">
-        <Estado type="unavailable" title="Estadísticas pendientes de integración">
-          Los totales aparecerán aquí cuando la API publique el endpoint de estadísticas.
-        </Estado>
-      </div>
-    </div>
-  )
 }
 
 function App() {

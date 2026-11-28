@@ -49,7 +49,7 @@ export function Layout({ page, children }) {
 }
 
 export function Estado({ type, title, children, action, onAction }) {
-  const Icon = { loading: LoaderCircle, error: AlertCircle, empty: Search, unavailable: BarChart3 }[type]
+  const Icon = { loading: LoaderCircle, error: AlertCircle, empty: Search }[type]
   return (
     <div className={`state state--${type}`} role={type === 'error' ? 'alert' : 'status'}>
       <span className="state-icon"><Icon size={25} aria-hidden="true" /></span>

@@ -8,7 +8,24 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock)
 })
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+})
+
+it('consulta estadísticas en el origen configurado para FastAPI', async () => {
+  vi.stubEnv('VITE_API_URL', 'http://127.0.0.1:18000/')
+  vi.resetModules()
+  const { obtenerEstadisticas } = await import('./api.js')
+  const data = { total_documentos: 1, version_promedio: 2, por_categoria: [{ clave: 'Manual', total: 1 }] }
+  const controller = new AbortController()
+  fetchMock.mockResolvedValue(Response.json(data))
+
+  await expect(obtenerEstadisticas(controller.signal)).resolves.toEqual(data)
+  expect(fetchMock).toHaveBeenCalledWith('http://127.0.0.1:18000/api/v1/estadisticas', {
+    headers: { Accept: 'application/json' }, signal: controller.signal,
+  })
+})
 
 describe('API de documentos', () => {
   it('envía la búsqueda combinada, omite campos vacíos y conserva la paginación', async () => {

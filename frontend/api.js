@@ -60,6 +60,10 @@ export function obtenerDocumento(id, signal) {
   return request(`${documentos}/${encodeURIComponent(id)}`, { signal })
 }
 
+export function obtenerEstadisticas(signal) {
+  return request('/api/v1/estadisticas', { signal })
+}
+
 export function registrarDocumento(documento) {
   return request(documentos, {
     method: 'POST',
