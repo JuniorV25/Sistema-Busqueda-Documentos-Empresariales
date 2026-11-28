@@ -1,10 +1,9 @@
+from app.config.settings import settings
+from app.routes import documentos, estadisticas, health
 from elastic_transport import ConnectionError as ESConnectionError
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-
-from app.config.settings import settings
-from app.routes import documentos, estadisticas, health
 
 app = FastAPI(title="Sistema de Búsqueda de Documentos Empresariales")
 

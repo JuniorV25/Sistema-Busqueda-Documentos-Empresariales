@@ -1,9 +1,9 @@
 from datetime import date
 
-from elasticsearch import NotFoundError
-
 from app.config.elasticsearch import es_client
 from app.config.settings import settings
+
+from elasticsearch import NotFoundError
 
 INDEX = settings.elasticsearch_index
 

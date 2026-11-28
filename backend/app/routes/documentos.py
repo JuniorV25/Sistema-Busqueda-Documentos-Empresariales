@@ -1,7 +1,5 @@
 from datetime import date
 
-from fastapi import APIRouter, HTTPException, Query, status
-
 from app.schemas.documento import (
     BusquedaOut,
     DocumentoCreate,
@@ -9,6 +7,7 @@ from app.schemas.documento import (
     DocumentoUpdate,
 )
 from app.services import documento_service as service
+from fastapi import APIRouter, HTTPException, Query, status
 
 router = APIRouter(prefix="/api/v1/documentos", tags=["Documentos"])
 
